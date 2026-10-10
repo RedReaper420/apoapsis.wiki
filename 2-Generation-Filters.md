@@ -29,7 +29,7 @@ To add a new filter into the app, you need to:
 6. Check if the filter appears in the filters list, is loads correctly, and is works correctly.
 7. Test the filter and, preferably, calculate rarity. Be ware that one system generation will take about 0.2s of time, thus, ~20s per 1000 attempts or ~3.3 minutes per 10000 attempts.
 
-To add a new group inside the filters list, add the following object:
+To add a new group inside the filters list, add the following object to the JSON:
   * `thumb` (_string_): Group's thumbnail, similar to a script.
   * `groupName` (_string_): Group's name/header.
   * `scripts` (_array (`[]`)_): Array of filter entries.
