@@ -19,13 +19,13 @@ To add a new filter into the app, you need to:
 3. If your filter needs pre-gen and/or post-gen script(s), create files in the similar to stated above manner, only this time adding `.pre` or `.post` to the file's name. [`my_filter.js` & `my_filter.pre.js`]
 4. Write JS code snippets into the file(s) as if they'd be a part of the code in `system-gen.js`.
 5. In `_filters.json`, add a new entry to the scripts array of the desired group. An entry has these properties:
-  * `thumb` (_string_): Thumbnail, is expected to have emojis and snippets of HTML (see **[script-selector.js](https://github.com/RedReaper420/apoapsis/blob/main/js/ui/script-selector.js)**).
-  * `name` (_string_): Filter's name/header in the filters list.
-  * `desc` (_string_): A brief description for the filter.
-  * `rarity` (_number_): An estimate of how many systems it takes to generate on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
-  * `script` (_string_): A path to the search script starting from the `filters` folder, and the script's file name, without the suffix and the extention. [`filters/my_dir/my_filter.js` -> `my_dir/my_filter`]
-  * `pre` (_bool_): Indicating if a pre-generation script is used (`true`/`false`). 
-  * `post` (_bool_): Indicating if a post-generation script is used (`true`/`false`).
+    * `thumb` (_string_): Thumbnail, is expected to have emojis and snippets of HTML (see **[script-selector.js](https://github.com/RedReaper420/apoapsis/blob/main/js/ui/script-selector.js)**).
+    * `name` (_string_): Filter's name/header in the filters list.
+    * `desc` (_string_): A brief description for the filter.
+    * `rarity` (_number_): An estimate of how many systems it takes to generate on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
+    * `script` (_string_): A path to the search script starting from the `filters` folder, and the script's file name, without the suffix and the extention. [`filters/my_dir/my_filter.js` -> `my_dir/my_filter`]
+    * `pre` (_bool_): Indicating if a pre-generation script is used (`true`/`false`). 
+    * `post` (_bool_): Indicating if a post-generation script is used (`true`/`false`).
 6. Check if the filter appears in the filters list, is loads correctly, and is works correctly.
 7. Test the filter and, preferably, calculate rarity. Be ware that one system generation will take about 0.2s of time, thus, ~20s per 1000 attempts or ~3.3 minutes per 10000 attempts.
 
