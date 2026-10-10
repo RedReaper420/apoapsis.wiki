@@ -21,7 +21,7 @@ A binary system of two planetary mass objects can be defined in two ways:
 
 The first definition has been adopted in this project. A threshold dividing binary systems from planet-moon systems is set at 1:25 ratio (0.04). The ratio is chosen after [the Trojan test](https://www.youtube.com/watch?v=_DYZF-piKKU) (or Lagrange-point test).
 
-Although, in some circumstances, the generator can create binary planets with mass ratios <1:25 (i.e., a gas giant 250 M⊕ and a super-Earth 5 M⊕, ratio is 1:50). In such cases, the adopted definition is being violated, although sometimes, the rejected barycenter definition is still being fullfilled.
+Although, in some circumstances, the generator can create (techical) binary planets with mass ratios <1:25 (i.e., a gas giant 250 M⊕ and a super-Earth 5 M⊕, ratio is 1:50). In such cases, the adopted definition is being violated, although sometimes, the rejected barycenter definition is still being fullfilled.
 
 ## Planet types
 
