@@ -1,4 +1,18 @@
 
+## Star system types
+
+Simply determined by number of stars in the star system:
+* **Single** - one star total.
+  * `[ ✹ ]`
+* **Binary** - two stars total. Can be a close orbit binary or a wide orbit binary.
+  * `[ ✹✷ ]`
+  * `[ ✹ ··· ✷ ]`
+* **Triple** - three stars total. Can be a single star with a close binary on a wide orbit, or a close binary with a single star on a wide orbit.
+  * `[ ✹ ··· ✷✴ ]`
+  * `[ ✹✷ ··· ✷ ]`
+* **Quadruple** - four stars total. A close binary system having another close binary on a wide orbit.
+  * `[ ✹✷ ··· ✷✴ ]`
+
 ## Planet types
 
 The type is determined by the planet's gaseous envelope and its composition, and the planet's total mass.
@@ -15,7 +29,7 @@ The type is determined by the planet's gaseous envelope and its composition, and
 
 ## Planet classification
 
-Definitions that can be seen in "Classification" field in planet inspector (`category` property of a planet's instance):
+Definitions that can be seen in "Classification" field in a planet inspector (`category` property of a planet's instance):
 
 ### By temperature
 
