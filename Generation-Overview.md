@@ -1,4 +1,4 @@
-# Generation overview
+## Generation overview
 
 _See **[generators](https://github.com/RedReaper420/apoapsis/tree/main/js/generators)** folder and **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file specifically._
 
