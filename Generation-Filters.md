@@ -1,5 +1,7 @@
 ## What is a filter?
 
+<a target="_blank" href="https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js">system-gen.js</a>
+
 Filters are pure JS snippets evaluated in the generation loop (study the **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file). A filter consists of one mandatory script, two optional scripts, and a JSON entry (see **[_filters.json](https://github.com/RedReaper420/apoapsis/blob/main/filters/_filters.json)**).
 
 Three script slots are:
