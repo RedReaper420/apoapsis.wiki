@@ -1,6 +1,6 @@
 ## What is a filter?
 
-Filters are pure JS snippets evaluated in the generation loop (study the **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file). The generator retries (up to 1000 attempts by default) until the predicate succeeds or the limit is reached. Although `eval()` creates an XSS-vulnerability, it also gives much power to an experienced user, allowing to search systems with very specific bodies, and potentially to even alter the generation process.
+Filters are pure JS snippets evaluated in the generation loop (study the **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file). The generator retries (up to 1000 attempts by default) until the predicate succeeds or the limit is reached. Although `eval()` creates an [XSS-vulnerability](https://en.wikipedia.org/wiki/Cross-site_scripting), it also gives much power to an experienced user, allowing to search systems with very specific bodies, and potentially to even alter the generation process.
 
 A filter consists of one mandatory script, two optional scripts, and a JSON entry (see **[_filters.json](https://github.com/RedReaper420/apoapsis/blob/main/filters/_filters.json)**).
 
