@@ -9,6 +9,8 @@ Three script slots are:
 * **Predicate / search script** (**mandatory**) - runs on every body after each system generation (attempt); calling `finish()` function stops the loop.
 * **Post-generation** (_optional_) - runs after the generation loop.
 
+See the **[filters](https://github.com/RedReaper420/apoapsis/tree/main/filters)** folder for examples.
+
 ## Adding a new filter
 
 To add a new filter into the app, you need to:
