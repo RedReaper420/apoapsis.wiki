@@ -5,33 +5,69 @@ Definitions that can be seen in "Classification" field in planet inspector (`cat
 
 ### By temperature
 
-Assigned by the average surface temperature:
-* $\color{darkblue}\textsf{Super-cold}$**:** below 110K (<-163°C). Chosen after methane's boiling point (-161.58°C).
-* $\color{blue}\textsf{Cold}$**:** below 260K (<-13°C). Chosen after 18%-salty water's freezing point. For the info, common sea water is ~3.5% salty and freezes at -1.9°C, and Dead Sea's water salinity gets up to 35%, with freezing point at -20°C.
-* $\color{green}\textsf{Temperate}$**:** below 360K (<87°C). Chosen after assumption that at normal conditions, with such temperature most of the water will turn into vapor.
-* $\color{orange}\textsf{Hot}$**:** below 800K (<527°C). See the note further.
-* $\color{red}\textsf{Super-hot}$**:** 800K and above (>527°C). Chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above ~525°C things start to glow in visible light.
+Defined by the average surface temperature T:
+
+* $\color{darkblue}\textsf{Super-cold}$:
+  * T<110 K (<-163°C). Boundary chosen after the methane's boiling point (-161.58°C).
+* $\color{blue}\textsf{Cold}$:
+  * 110≤T<260 K (-163≤T<-13°C). Upper boundary chosen after the 18%-salty water's freezing point. For the info, common sea water is ~3.5% salty and freezes at -1.9°C, and Dead Sea's water salinity gets up to 35%, with freezing point at -20°C.
+* $\color{green}\textsf{Temperate}$:
+  * 260≤T<360 K (-13≤T<87°C). Upper boundary chosen after the assumption that at normal conditions, with such temperature most of the water will turn into vapor.
+* $\color{orange}\textsf{Hot}$:
+  * 360≤T<800 K (87≤T<527°C). For upper boundary see the note further.
+* $\color{red}\textsf{Super-hot}$:
+  * T≥800 K (≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C things start to glow in visible light.
 
 ### By composition
 
 * For terrestrial planets (classes can be combined):
-  * **[Chtonian](https://en.wikipedia.org/wiki/Chthonian_planet):** mass >= 7.5 M⊕ and SMA☉ <= 0.1. Assumed that if a massive (terrestrial) planet is placed very close to a star, its gaseous envelope (which normally should've been accumated) must've been stripped by violent solar radiation. Thus, "a gas dwarf/giant who lost its envelope - a chtonian planet".
-  * **[Oceanic](https://en.wikipedia.org/wiki/Ocean_world):** ice amount in the planet's interior is 10% and above.
-  * **[Iron](https://en.wikipedia.org/wiki/Iron_planet):** iron amount in the planet's interior is 60% and above.
-  * **[Coreless](https://en.wikipedia.org/wiki/Coreless_planet):** iron amount in the planet's interior is below 1%.
+  * **[Chtonian](https://en.wikipedia.org/wiki/Chthonian_planet)**:
+    * Mass≥7.5 M⊕ and SMA☉≤0.1. Assumed that if a massive (terrestrial) planet is placed very close to a star, its gaseous envelope (which normally should've been accumated) must've been stripped by violent solar radiation. Thus, "a gas dwarf/giant who lost its envelope - a chtonian planet".
+  * **[Oceanic](https://en.wikipedia.org/wiki/Ocean_world)**:
+    * Ice amount in the planet's interior is ≥10%.
+  * **[Iron](https://en.wikipedia.org/wiki/Iron_planet)**:
+    * Iron amount in the planet's interior is ≥60%.
+  * **[Coreless](https://en.wikipedia.org/wiki/Coreless_planet)**:
+    * Iron amount in the planet's interior is <1%.
 * For gaseous planets:
-  * Ice amount in the envelope below 40%: "**[gas](https://en.wikipedia.org/wiki/Gas_giant)** (planet)".
-  * Ice amount in the envelope between 40% and 60%: "**hybrid** (planet)". Still, internall classification is binary: `ice >= 50% ? "ice" : "gas"`.
-  * Ice amount in the envelope above 60%: "**[ice](https://en.wikipedia.org/wiki/Ice_giant)** (planet)".
+  * **[Gas](https://en.wikipedia.org/wiki/Gas_giant)** planet:
+    * Ice amount in the envelope <40%.
+  * **Hybrid** planet:
+    * Ice amount in the envelope between 40% and 60%. Still, internall classification is binary: `ice ≥ 50% ? "ice" : "gas"`.
+  * **[Ice](https://en.wikipedia.org/wiki/Ice_giant)** planet:
+    * Ice amount in the envelope ≥60%.
 * For brown dwarfs:
-  * [Spectral class](https://en.wikipedia.org/wiki/Brown_dwarf#Classification_of_brown_dwarfs) from M7 to Y2, based on the brown dwarf's effective temperature.
+  * [Spectral class](https://en.wikipedia.org/wiki/Brown_dwarf#Classification_of_brown_dwarfs) from **M7** to **Y2**, based on the brown dwarf's effective temperature.
 
 ### By mass
 
+Defined by planet mass M and type.
+
 * For terrestrial planets:
+  * **Asteroid**: 
+    * M<0.0001 M⊕ (<10<sup>-4</sup> M⊕). Loosly defined after the [IAU's estimate](https://en.wikipedia.org/wiki/Dwarf_planet#Hydrostatic_equilibrium) (0.5·10<sup>21</sup> kg = 5·10<sup>20</sup> kg ≈ 5.97·10<sup>20</sup> kg = 10<sup>-4</sup> M⊕).
+  * **Micro-Earth**: 
+    * 0.0001≤M<0.02 M⊕
+  * **[Sub-Earth](https://en.wikipedia.org/wiki/Sub-Earth)**: 
+    * 0.02≤M<0.2 M⊕
+  * **Earth** or **meso-Earth**: 
+    * 0.2≤M<2 M⊕
+  * **[Super-Earth](https://en.wikipedia.org/wiki/Super-Earth)**: 
+    * 2≤M<10 M⊕
+  * **[Mega-Earth](https://en.wikipedia.org/wiki/Mega-Earth)**: 
+    * M≥10 M⊕
 * For gaseous planets:
   * For ice planets:
+    * **Sub-Neptune**:
+    * **Neptune**:
+    * **Super-Neptune**:
+    * **Mega-Neptune**:
   * For gas planets:
+    * **Sub-Neptune**:
+    * **Neptune**:
+    * **Sub-Saturn**:
+    * **Jupiter**:
+    * **Super-Juupiter**:
 * For brown dwarfs:
-  * Low-mass: below 20650 M⊕ (~65 M♃).
-  * High-mass: 20650 M⊕ and above. Chosen after the mass threshold after which a brown dwarf [can burn lithium](https://en.wikipedia.org/wiki/Brown_dwarf#Lithium_test).
+  * **Low-mass**: <20650 M⊕ (≈65 M♃).
+  * **High-mass**: ≥20650 M⊕. Chosen after the mass threshold after which a brown dwarf [can burn lithium](https://en.wikipedia.org/wiki/Brown_dwarf#Lithium_test).
