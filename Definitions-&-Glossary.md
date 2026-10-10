@@ -13,7 +13,7 @@ The type is determined by the planet's gaseous envelope and its composition, and
     * Ice amount in the envelope ≥50%: **[Ice giant](https://en.wikipedia.org/wiki/Ice_giant)**.
   * Total mass ≥4100 M⊕ (≈12.9 M♃): **[Brown dwarf](https://en.wikipedia.org/wiki/Brown_dwarf)**.
 
-## Planet classification/categorization
+## Planet classification
 
 Definitions that can be seen in "Classification" field in planet inspector (`category` property of a planet's instance):
 
