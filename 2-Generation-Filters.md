@@ -2,7 +2,7 @@
 
 Filters are pure JS snippets evaluated in the generation loop (study the **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file). Although `eval()` creates an XSS-vulnerability, it also gives much power to an experienced user, allowing to search systems with very specific bodies, and potentially to even alter the generation process.
 
-A filter consists of one mandatory script, two optional scripts, and a JSON entry (see **[_filters.json](https://github.com/RedReaper420/apoapsis/blob/main/filters/_filters.json)**). You can 
+A filter consists of one mandatory script, two optional scripts, and a JSON entry (see **[_filters.json](https://github.com/RedReaper420/apoapsis/blob/main/filters/_filters.json)**).
 
 Three script slots are:
 * **Pre-generation** (_optional_) - runs once before the system generation loop.
