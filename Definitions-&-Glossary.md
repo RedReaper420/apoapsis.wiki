@@ -3,15 +3,15 @@
 
 The type is determined by the planet's gaseous envelope and its composition, and the planet's total mass.
 
-* Without gaseous envelope: **[Terrestrial planet](https://en.wikipedia.org/wiki/Terrestrial_planet)**.
+* Without gaseous envelope: **[Terrestrial planet](https://en.wikipedia.org/wiki/Terrestrial_planet)** (`Terrestrial` enum).
 * With gaseous envelope:
   * Total mass <15 M⊕:
-    * Ice amount in the envelope <50%: **[Gas dwarf](https://en.wikipedia.org/wiki/Sub-Neptune)**.
-    * Ice amount in the envelope ≥50%: **[Mini-Neptune](https://en.wikipedia.org/wiki/Sub-Neptune)**.
+    * Ice amount in the envelope <50%: **[Gas dwarf](https://en.wikipedia.org/wiki/Sub-Neptune)** (`GasDwarf` enum).
+    * Ice amount in the envelope ≥50%: **[Mini-Neptune](https://en.wikipedia.org/wiki/Sub-Neptune)** (`MiniNeptune` enum).
   * Total mass 15≤M<4100 M⊕:
-    * Ice amount in the envelope <50%: **[Gas giant](https://en.wikipedia.org/wiki/Gas_giant)**.
-    * Ice amount in the envelope ≥50%: **[Ice giant](https://en.wikipedia.org/wiki/Ice_giant)**.
-  * Total mass ≥4100 M⊕ (≈12.9 M♃): **[Brown dwarf](https://en.wikipedia.org/wiki/Brown_dwarf)**.
+    * Ice amount in the envelope <50%: **[Gas giant](https://en.wikipedia.org/wiki/Gas_giant)** (`GasGiant` enum).
+    * Ice amount in the envelope ≥50%: **[Ice giant](https://en.wikipedia.org/wiki/Ice_giant)** (`IceGiant` enum).
+  * Total mass ≥4100 M⊕ (≈12.9 M♃): **[Brown dwarf](https://en.wikipedia.org/wiki/Brown_dwarf)** (`BrownDwarf` enum).
 
 ## Planet classification
 
@@ -47,7 +47,7 @@ Determined by the planet's average surface temperature T:
   * **[Gas](https://en.wikipedia.org/wiki/Gas_giant)** planet:
     * Ice amount in the envelope <40%.
   * **Hybrid** planet:
-    * Ice amount in the envelope between 40% and 60%. Still, internall classification is binary: `ice ≥ 50% ? "ice" : "gas"`.
+    * Ice amount in the envelope between 40% and 60%. Still, internall classification is binary (see planet types above).
   * **[Ice](https://en.wikipedia.org/wiki/Ice_giant)** planet:
     * Ice amount in the envelope ≥60%.
 * For brown dwarfs:
@@ -59,9 +59,9 @@ Determined by planet's mass M and type.
 
 * For terrestrial planets:
   * **[Asteroid](https://en.wikipedia.org/wiki/Asteroid)**: 
-    * M<0.0001 M⊕ (M<10<sup>-4</sup> M⊕). Loosly defined after the [IAU's estimate](https://en.wikipedia.org/wiki/Dwarf_planet#Hydrostatic_equilibrium) (0.5·10<sup>21</sup> kg = 5·10<sup>20</sup> kg ≈ 5.97·10<sup>20</sup> kg = 10<sup>-4</sup> M⊕).
+    * M<0.0001 M⊕ (M<10<sup>-4</sup> M⊕)
   * **[Micro-Earth](https://en.wikipedia.org/wiki/Dwarf_planet)**: 
-    * 0.0001≤M<0.02 M⊕
+    * 0.0001≤M<0.02 M⊕. Lower boundary loosly defined after the [IAU's estimate](https://en.wikipedia.org/wiki/Dwarf_planet#Hydrostatic_equilibrium) (0.5·10<sup>21</sup> kg = 5·10<sup>20</sup> kg ≈ 5.97·10<sup>20</sup> kg = 10<sup>-4</sup> M⊕).
   * **[Sub-Earth](https://en.wikipedia.org/wiki/Sub-Earth)**: 
     * 0.02≤M<0.2 M⊕
   * **Earth** or **meso-Earth**: 
