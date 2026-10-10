@@ -22,7 +22,7 @@ To add a new filter into the app, you need to:
   * `thumb` (_string_): Thumbnail, is expected to have emojis and snippets of HTML (see **[script-selector.js](https://github.com/RedReaper420/apoapsis/blob/main/js/ui/script-selector.js)**).
   * `name` (_string_): Filter's name/header in the filters list.
   * `desc` (_string_): A brief description for the filter.
-  * `rarity` (_number_): An estimate of how many systems it takes on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
+  * `rarity` (_number_): An estimate of how many systems it takes to generate on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
   * `script` (_string_): path to the search script starting from the `filters` folder, and the script's file name, without the suffix and the extention. [`filters/my_dir/my_filter.js` -> `my_dir/my_filter`]
   * `pre` (_bool_): Indicating if a pre-generation script is used. 
   * `post` (_bool_): Indicating if a post-generation script is used.
