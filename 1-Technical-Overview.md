@@ -17,7 +17,7 @@ The process is driven by `SystemGenerator` class object from **[system-gen.js](h
     * For every star (or binary), generates a set of planets.
     * Planets receive initial semi-major axes, masses, and basic properties (stage 1).
 4. Planetary migration simulation (**[migration-sim.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/migration-sim.js)**)
-    * Runs a discrete-time simulation of Type I / Type II migration inside a decaying protoplanetary gas disk (typical lifetime ~5 Myr).
+    * Runs a discrete-time simulation of Type I / Type II migration inside a decaying protoplanetary gas disk.
     * Planets migrate inward (or outward under Grand Tack conditions for giants ≥ ~60 M⊕).
       * Optional "Grand Tack" can reverse giant migration when multiple giants are present later in the disk lifetime.
     * Close encounters are resolved via mutual Hill-sphere checks:
