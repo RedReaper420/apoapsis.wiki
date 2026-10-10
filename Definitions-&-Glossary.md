@@ -1,14 +1,28 @@
 
+## Planet types
+
+The type is determined by the planet's gaseous envelope and its composition, and the planet's total mass.
+
+* Without gaseous envelope: **[Terrestrial planet](https://en.wikipedia.org/wiki/Terrestrial_planet)**.
+* With gaseous envelope:
+  * Total mass <15 M⊕:
+    * Ice amount in the envelope <50%: **[Gas dwarf](https://en.wikipedia.org/wiki/Sub-Neptune)**.
+    * Ice amount in the envelope ≥50%: **[Mini-Neptune](https://en.wikipedia.org/wiki/Sub-Neptune)**.
+  * Total mass 15≤M<4100 M⊕:
+    * Ice amount in the envelope <50%: **[Gas giant](https://en.wikipedia.org/wiki/Gas_giant)**.
+    * Ice amount in the envelope ≥50%: **[Ice giant](https://en.wikipedia.org/wiki/Ice_giant)**.
+  * Total mass ≥4100 M⊕ (≈12.9 M♃): **[Brown dwarf](https://en.wikipedia.org/wiki/Brown_dwarf)**.
+
 ## Planet classification/categorization
 
 Definitions that can be seen in "Classification" field in planet inspector (`category` property of a planet's instance):
 
 ### By temperature
 
-Defined by the average surface temperature T:
+Determined by the planet's average surface temperature T:
 
 * $\color{darkblue}\textsf{Super-cold}$:
-  * T<110 K (<-163°C). Boundary chosen after the methane's boiling point (-161.58°C).
+  * T<110 K (T<-163°C). Boundary chosen after the methane's boiling point (-161.58°C).
 * $\color{blue}\textsf{Cold}$:
   * 110≤T<260 K (-163≤T<-13°C). Upper boundary chosen after the 18%-salty water's freezing point. For the info, common sea water is ~3.5% salty and freezes at -1.9°C, and Dead Sea's water salinity gets up to 35%, with freezing point at -20°C.
 * $\color{green}\textsf{Temperate}$:
@@ -16,7 +30,7 @@ Defined by the average surface temperature T:
 * $\color{orange}\textsf{Hot}$:
   * 360≤T<800 K (87≤T<527°C). For upper boundary see the note further.
 * $\color{red}\textsf{Super-hot}$:
-  * T≥800 K (≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C things start to glow in visible light.
+  * T≥800 K (T≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C things start to glow in visible light.
 
 ### By composition
 
@@ -41,12 +55,12 @@ Defined by the average surface temperature T:
 
 ### By mass
 
-Defined by planet mass M and type.
+Determined by planet's mass M and type.
 
 * For terrestrial planets:
-  * **Asteroid**: 
-    * M<0.0001 M⊕ (<10<sup>-4</sup> M⊕). Loosly defined after the [IAU's estimate](https://en.wikipedia.org/wiki/Dwarf_planet#Hydrostatic_equilibrium) (0.5·10<sup>21</sup> kg = 5·10<sup>20</sup> kg ≈ 5.97·10<sup>20</sup> kg = 10<sup>-4</sup> M⊕).
-  * **Micro-Earth**: 
+  * **[Asteroid](https://en.wikipedia.org/wiki/Asteroid)**: 
+    * M<0.0001 M⊕ (M<10<sup>-4</sup> M⊕). Loosly defined after the [IAU's estimate](https://en.wikipedia.org/wiki/Dwarf_planet#Hydrostatic_equilibrium) (0.5·10<sup>21</sup> kg = 5·10<sup>20</sup> kg ≈ 5.97·10<sup>20</sup> kg = 10<sup>-4</sup> M⊕).
+  * **[Micro-Earth](https://en.wikipedia.org/wiki/Dwarf_planet)**: 
     * 0.0001≤M<0.02 M⊕
   * **[Sub-Earth](https://en.wikipedia.org/wiki/Sub-Earth)**: 
     * 0.02≤M<0.2 M⊕
@@ -58,16 +72,25 @@ Defined by planet mass M and type.
     * M≥10 M⊕
 * For gaseous planets:
   * For ice planets:
-    * **Sub-Neptune**:
+    * **[Sub-Neptune](https://en.wikipedia.org/wiki/Sub-Neptune)**:
+      * M<10 M⊕
     * **Neptune**:
-    * **Super-Neptune**:
+      * 10≤M<20 M⊕
+    * **[Super-Neptune](https://en.wikipedia.org/wiki/Super-Neptune)**:
+      * 20≤M<90 M⊕
     * **Mega-Neptune**:
+      * M≥90 M⊕
   * For gas planets:
-    * **Sub-Neptune**:
+    * **[Sub-Neptune](https://en.wikipedia.org/wiki/Sub-Neptune)**:
+      * M<10 M⊕
     * **Neptune**:
-    * **Sub-Saturn**:
+      * 10≤M<20 M⊕
+    * **[Sub-Saturn](https://en.wikipedia.org/wiki/Super-Neptune)**:
+      * 20≤M<90 M⊕
     * **Jupiter**:
-    * **Super-Juupiter**:
+      * 90≤M<630 M⊕ (≈ 0.3≤M<2 M♃)
+    * **[Super-Jupiter](https://en.wikipedia.org/wiki/Super-Jupiter)**:
+      * 630≤M<4100 M⊕ (≈ 2≤M<12.9 M♃)
 * For brown dwarfs:
   * **Low-mass**: <20650 M⊕ (≈65 M♃).
   * **High-mass**: ≥20650 M⊕. Chosen after the mass threshold after which a brown dwarf [can burn lithium](https://en.wikipedia.org/wiki/Brown_dwarf#Lithium_test).
