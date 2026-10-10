@@ -24,7 +24,12 @@ To add a new filter into the app, you need to:
   * `desc` (_string_): A brief description for the filter.
   * `rarity` (_number_): An estimate of how many systems it takes to generate on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
   * `script` (_string_): A path to the search script starting from the `filters` folder, and the script's file name, without the suffix and the extention. [`filters/my_dir/my_filter.js` -> `my_dir/my_filter`]
-  * `pre` (_bool_): Indicating if a pre-generation script is used. 
-  * `post` (_bool_): Indicating if a post-generation script is used.
+  * `pre` (_bool_): Indicating if a pre-generation script is used (`true`/`false`). 
+  * `post` (_bool_): Indicating if a post-generation script is used (`true`/`false`).
 6. Check if the filter appears in the filters list, is loads correctly, and is works correctly.
 7. Test the filter and, preferably, calculate rarity. Be ware that one system generation will take about 0.2s of time, thus, ~20s per 1000 attempts or ~3.3 minutes per 10000 attempts.
+
+To add a new group inside the filters list, add the following object:
+  * `thumb` (_string_): Group's thumbnail, similar to a script.
+  * `groupName` (_string_): Group's name/header.
+  * `scripts` (_array (`[]`)_): Array of filter entries.
