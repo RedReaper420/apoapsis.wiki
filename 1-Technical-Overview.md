@@ -1,8 +1,4 @@
 
-## Generation overview
-
-_See [system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)_
-
 ## "The Butterfly Effect"
 
 Only one instance of PRNG is currently being used in the system generation process. Every time when PRNG is called, it returns a random value and increments the seed value internally. Thus, any change in number of calls at one stage of the generation significantly alters the outcome of all following operations. Until the sub-seeding has not been implemented, systems generated with the same seed but with different generators will continue to be drastically different.
