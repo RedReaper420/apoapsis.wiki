@@ -10,16 +10,11 @@ It generates astrophysics-based, seeded procedural systems of main-sequence star
 
 ## Wiki Contents
 
-### Core Documentation
 - **[Generation Overview](Generation-Overview)** - High-level description of the full generation pipeline.
 - **[Generation Filters](Generation-Filters)** - How scriptable filters work, and how to add new filters.
 - **[Definitions & Glossary](Definitions-&-Glossary)** - Star system types, binary planet definition, planet types, and classification schemes.
 - **[Other Technical Trivia](Other-Technical-Trivia)** - Global-scope variables, how generation settings are wired across the codebase, and other implementation notes.
 
-## Quick Start for Contributors / Power Users
-
-1. Open the [live demo](https://redreaper420.github.io/apoapsis/) or run the project locally (see the README).
-2. Use the `⚙️ settings` overlay to tweak generation parameters or enable filters.
-3. Explore the `js/generators/` folder and the pages linked above for deeper technical details.
+---
 
 **Feel free to expand this wiki with more pages!**
