@@ -19,7 +19,7 @@ A binary system of two planetary mass objects can be defined in two ways:
 * By mass ratio: "if the mass ratio of the pair of bodies is close to 1, then the pair is a binary".
 * By barycenter position: "if the barycenter of the pair of bodies lies outside both bodies, then the pair is a binary".
 
-The first definition has been adopted in this project. A threshold dividing binary systems from planet-moon systems is set at 1:25 ratio (0.04). The ratio is chosen after [the Trojan test](https://www.youtube.com/watch?v=_DYZF-piKKU) (or Lagrange-point test).
+The first definition has been adopted in this project. A threshold dividing binary systems from planet-moon systems is set at 1:25 ratio (0.04). The ratio is chosen after the [Trojan test](https://www.youtube.com/watch?v=_DYZF-piKKU) (or Lagrange-point test).
 
 Although, in some circumstances, the generator can create (techical) binary planets with mass ratios <1:25 (i.e., a gas giant 250 M⊕ and a super-Earth 5 M⊕, ratio is 1:50). In such cases, the adopted definition is being violated, although sometimes, the rejected barycenter definition is still being fullfilled.
 
