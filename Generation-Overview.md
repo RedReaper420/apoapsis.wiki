@@ -33,7 +33,7 @@ The process is driven by `SystemGenerator` class object from **[system-gen.js](h
       * Calculates the final set of physical properties for planets.
       * Sets full orbital elements (semi-major axis, eccentricity, inclination, argument of periapsis, mean anomaly, etc.).
       * Computes orbital periods, speeds, synodic days, and min/max temperatures.
-7. Optional filtering (see [Generation filters](https://github.com/RedReaper420/apoapsis/wiki/2-Generation-Filters))
+7. Optional filtering (see [Generation filters](https://github.com/RedReaper420/apoapsis/wiki/Generation-Filters))
     * If the filtering is enabled, a filtering script is applied which stops the systems generation loop or continues it (restarting the whole system generation).
     * The generator retries (up to 1000 attempts) until the predicate succeeds or the limit is reached.
 Pre-generation, predicate, and post-generation scripts can be run (eval’d in the browser).
