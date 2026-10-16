@@ -48,11 +48,11 @@ Determined by the planet's average surface temperature T:
 * $\color{darkblue}\textsf{Super-cold}$:
   * T<110 K (T<-163°C). Boundary chosen after the methane's boiling point (-161.58°C).
 * $\color{blue}\textsf{Cold}$:
-  * 110≤T<260 K (-163≤T<-13°C). Upper boundary chosen after the 18%-salty water's freezing point. For the info, common sea water is ~3.5% salty and freezes at -1.9°C, and Dead Sea's water salinity gets up to 35%, with freezing point at -20°C.
+  * 110≤T<250 K (-163≤T<-23°C). Upper boundary chosen after the freezing point of eutectic mixture of NaCl and H<sub>2</sub>O (23.3%, -21.2°C).
 * $\color{green}\textsf{Temperate}$:
-  * 260≤T<360 K (-13≤T<87°C). Upper boundary chosen after the assumption that at normal conditions, with such temperature most of the water will turn into vapor.
+  * 250≤T<370 K (-23≤T<97°C). Upper boundary chosen after the water's boiling point (100°C).
 * $\color{orange}\textsf{Hot}$:
-  * 360≤T<800 K (87≤T<527°C). For upper boundary see the note further.
+  * 370≤T<800 K (97≤T<527°C). For upper boundary see the following note.
 * $\color{red}\textsf{Super-hot}$:
   * T≥800 K (T≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C things start to glow in visible light.
 
