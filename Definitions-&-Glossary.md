@@ -54,7 +54,7 @@ Determined by the planet's average surface temperature T:
 * $\color{orange}\textsf{Hot}$:
   * 370≤T<800 K (97≤T<527°C). For upper boundary see the following note.
 * $\color{red}\textsf{Super-hot}$:
-  * T≥800 K (T≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C things start to glow in visible light.
+  * T≥800 K (T≥527°C). Boundary chosen after the [Draper point](https://en.wikipedia.org/wiki/Draper_point): above 525°C solid materials start to glow in visible light.
 
 ### By composition
 
