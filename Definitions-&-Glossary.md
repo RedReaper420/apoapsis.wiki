@@ -73,7 +73,7 @@ Determined by the planet's average surface temperature T:
   * **Hybrid** planet:
     * Ice amount in the envelope between 40% and 60%. Still, internall classification is binary (see planet types above).
   * **[Ice](https://en.wikipedia.org/wiki/Ice_giant)** planet:
-    * Ice amount in the envelope ≥60%.
+    * Ice amount in the envelope >60%.
 * For brown dwarfs:
   * [Spectral class](https://en.wikipedia.org/wiki/Brown_dwarf#Classification_of_brown_dwarfs) from **M7** to **Y2**, based on the brown dwarf's effective temperature.
 
