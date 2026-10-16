@@ -39,7 +39,7 @@ The type is determined by the planet's gaseous envelope and its composition, and
 
 ## Planet classification
 
-Definitions that can be seen in "Classification" field in a planet inspector (`category` property of a planet's instance):
+Definitions that can be seen in "Classification" field in a planet inspector:
 
 ### By temperature
 
