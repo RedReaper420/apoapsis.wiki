@@ -29,7 +29,7 @@ The process is driven by `SystemGenerator` class object from **[system-gen.js](h
     * Moon systems are generated around them (**[moon-system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/moon-system-gen.js)**).
 6. Finalization (stage 3) & orbital setup
     * Bodies are sorted by orbital distance.
-    * Recursive passes over the entire hierarchy (binaries → children):
+    * Recursive passes over the entire system hierarchy:
       * Calculates the final set of physical properties for planets.
       * Sets full orbital elements (semi-major axis, eccentricity, inclination, argument of periapsis, mean anomaly, etc.).
       * Computes orbital periods, speeds, synodic days, and min/max temperatures.
