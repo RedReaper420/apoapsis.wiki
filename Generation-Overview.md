@@ -1,45 +1,19 @@
-## Generation overview
+# Generation Overview
 
-_See **[generators](https://github.com/RedReaper420/apoapsis/tree/main/js/generators)** folder and **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file specifically._
+Apoapsis generates one candidate system at a time. An enabled filter can request more candidates. The [system generator](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js) runs the following stages.
 
-The process is driven by `SystemGenerator` class object from **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)**. Calling `startGeneration()` method does the following:
+1. **Seed and settings.** Start with the seed for this attempt, initialize the random number generator, and create a system using the current generation settings.
+2. **Stellar hierarchy.** Generate a single star or close binary. A single star or another close pair can join it on a wide orbit. This produces systems with one to four stars. See [star-system generation](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/star-system-gen.js).
+3. **Initial planets.** Choose orbits and form planetary cores and envelopes. Around a close binary, S-type planets orbit one star and P-type planets orbit both. The orbit settings control the stability limits and whether P-type planets can form. See [planet-system generation](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/planet-system-gen.js).
+4. **Migration.** Model Type I and Type II migration in a dissipating disk. Grand Tack can reverse giant-planet migration under the appropriate conditions. Close encounters can merge or eject bodies or shift their orbits. See [migration simulation](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/migration-sim.js).
+5. **Planet and satellite properties.** Compute the physical properties of surviving planets. Depending on the planet, impacts and stability limits, the model can generate regular moons, an impact disk that produces moons or a ring, or a binary planet with possible moons of its own. See [planet generation](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/planet-gen.js) and [moon-system generation](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/moon-system-gen.js).
+6. **Climate, evolution, and orbits.** Finalize planetary rotation and tidal effects, terrestrial atmospheres and oceans, and the model's life outcomes. For giants, the thermal model combines absorbed starlight with intrinsic and tidal heat. The final passes calculate orbital elements and periods, synodic days, and estimated temperature ranges. See the [terrestrial climate model](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/terrestrial/terrestrial.js) and [giant thermal model](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/giants/thermal.js).
+7. **Search and display.** [Builder or Script](Generation-Filters) checks complete candidates. The renderer and Inspector receive the displayed system. The time slider advances bodies along their generated orbits. Planetary migration, climate evolution, and life history are calculated during generation.
 
-1. Seed & setup
-    * Uses a user-provided seed (or generates a new one if user seed is not set).
-    * Seeds the PRNG.
-    * Creates a new `System` object from the current `GeneratorSettings`.
-2. Star formation (**[star-system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/star-system-gen.js)**)
-    * Generates the primary star (or close binary) via `generateStarFormation()`. Star instances generation is handled by **[star-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/star-gen.js)**.
-    * Optionally adds a secondary single/binary star on a wide orbit.
-    * Stars can form hierarchical systems (single → binary → triple/quadruple).
-3. Planet generation around each star/binary (**[planet-system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/planet-system-gen.js)** + **[planet-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/planet-gen.js)**)
-    * For every star (or binary), generates a set of planets.
-    * Planets receive initial semi-major axes, masses, and basic properties (stage 1).
-4. Planetary migration simulation (**[migration-sim.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/migration-sim.js)**)
-    * Runs a discrete-time simulation of Type I / Type II migration inside a decaying protoplanetary gas disk.
-    * Planets migrate inward (or outward under Grand Tack conditions for giants ≥ ~60 M⊕).
-      * Optional "Grand Tack" can reverse giant migration when multiple giants are present later in the disk lifetime.
-    * Close encounters are resolved via mutual Hill-sphere checks:
-      * Merge (mass + composition combined, impacts counted)
-      * Eject
-      * Orbital scattering / shift
-    * Bodies that fall inside the Roche limit or become unstable are removed.
-5. Stage 2 planet generation + moons
-    * For surviving planets: more detailed physical properties generated (`planetGeneration_Stage2()` in **[planet-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/planet-gen.js)**).
-    * Moon systems are generated around them (**[moon-system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/moon-system-gen.js)**).
-6. Finalization (stage 3) & orbital setup
-    * Bodies are sorted by orbital distance.
-    * Recursive passes over the entire system hierarchy:
-      * Calculates the final set of physical properties for planets.
-      * Sets full orbital elements (semi-major axis, eccentricity, inclination, argument of periapsis, mean anomaly, etc.).
-      * Computes orbital periods, speeds, synodic days, and min/max temperatures.
-7. Optional filtering (see [Generation filters](https://github.com/RedReaper420/apoapsis/wiki/Generation-Filters))
-    * If the filtering is enabled, a filtering script is applied which stops the systems generation loop or continues it (restarting the whole system generation).
-    * The generator retries (up to 1000 attempts) until the predicate succeeds or the limit is reached.
-Pre-generation, predicate, and post-generation scripts can be run (eval’d in the browser).
-    * Status is reported in the UI.
-8. Generated system is passed via _Event Bus_ to the `Renderer` (**[renderer.js](https://github.com/RedReaper420/apoapsis/blob/main/js/renderer/renderer.js)**), which prepares the system for visualization and initiates the inspector profiles generation (**[inspector.js](https://github.com/RedReaper420/apoapsis/blob/main/js/ui/inspector.js)**).
+## Seeds and reproducibility
 
-## "The Butterfly Effect"
+Keep the **actual seed**, generation settings, and Apoapsis version together. With the same inputs, the generator reproduces the system for that version. For an existing generated system, [save a System JSON file](Quick-Start#save-reload-or-share) to reopen the stored bodies directly.
 
-Only one instance of PRNG is currently being used in the system generation process. Every time when PRNG is called, it returns a random value and increments the seed value internally. Thus, any change in number of calls at one stage of the generation significantly alters the outcome of all following operations. Until the sub-seeding has not been implemented, systems generated with the same seed but with different generators will continue to be drastically different.
+The root seed is used to derive deterministic seeds for bodies and operations such as star formation, moon formation, and orbital angles. The [PRNG helper](https://github.com/RedReaper420/apoapsis/blob/main/js/utils/prng.js) can temporarily isolate a stream with `prng.scope()` or create a separate stream with `prng.fork()`. This limits the spread of changes in random calls. Changes to the models, scope keys, or inputs can still change the system produced by a seed between versions.
+
+A filtered search with a fixed seed starts from that seed, then appends `#attempt1`, `#attempt2`, and so on for later candidates. Builder's **Copy result seed** gives the seed of the successful candidate. See [Generation Filters](Generation-Filters#attempts-and-result-seeds) for how to reuse it.
