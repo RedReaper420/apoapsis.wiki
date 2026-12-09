@@ -1,20 +1,19 @@
-Welcome to the **Apoapsis wiki**!
+# Apoapsis Wiki
 
-**Apoapsis** is an interactive web-based star and planetary system generator inspired by [Periapsis](https://github.com/Vector-Graphics/periapsis).
+Apoapsis is a browser-based generator of star and planetary systems inspired by [Periapsis](https://github.com/Vector-Graphics/periapsis). Generate a system from a seed, explore it in interactive 3D or as a schematic, and inspect its stars, planets, and moons. Search for specific systems with filters, save your work as JSON, or share a standalone HTML report.
 
-It generates astrophysics-based, seeded procedural systems of main-sequence stars and planets (from tiny moons to brown dwarfs), with configurable parameters, planetary migration simulation, interactive 2D visualization, detailed body inspection, scriptable generation filters, save/load system, and HTML system reports.
+This wiki covers Apoapsis **2.0.0**.
 
-- **Live demo:** https://redreaper420.github.io/apoapsis/
-- **Repository:** https://github.com/RedReaper420/apoapsis
-- **License:** MIT
+[Open Apoapsis](https://redreaper420.github.io/apoapsis/) · [Source and license](https://github.com/RedReaper420/apoapsis)
 
-## Wiki Contents
+## Using Apoapsis
 
-- **[Generation Overview](Generation-Overview)** - High-level description of the full generation pipeline.
-- **[Generation Filters](Generation-Filters)** - How scriptable filters work, and how to add new filters.
-- **[Definitions & Glossary](Definitions-&-Glossary)** - Star system types, binary planet definition, planet types, and classification schemes.
-- **[Other Technical Trivia](Other-Technical-Trivia)** - Global-scope variables, how generation settings are wired across the codebase, and other implementation notes.
+- [Quick Start](Quick-Start) walks through generation, camera controls, settings, and saving.
+- [Generation Filters](Generation-Filters) shows how to find systems using the visual Builder.
+- [Script Filters](Script-Filters) explains how to run and write JavaScript filters.
 
----
+## Reference
 
-**Feel free to expand this wiki with more pages!**
+- [Generation Overview](Generation-Overview) explains how systems are generated and how seeds work.
+- [Definitions & Glossary](Definitions-%26-Glossary) explains body roles, orbit types, and the classifications shown in Inspector.
+- [Developer Notes](Other-Technical-Trivia) documents the settings flow, browser console objects, and file formats.
