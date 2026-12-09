@@ -11,7 +11,7 @@ Open [Apoapsis](https://redreaper420.github.io/apoapsis/) in a modern browser wi
 5. Use the pause/play button and speed slider along the bottom to control orbital motion. **Surface lock** (🔒) follows the rotation of the selected body. The other display buttons control effects and overlays such as lighting, atmospheres, magnetic fields, orbits, and trails.
 
 <details>
-<summary>See the Girecus–Jax system in all three views</summary>
+<summary><b>See the Girecus–Jax system in all three views</b></summary>
 
 The screenshots use the same system as the [rocky circumbinary planet example](Generation-Filters#find-a-rocky-planet-orbiting-two-stars).
 
