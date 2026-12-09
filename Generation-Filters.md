@@ -1,35 +1,45 @@
-## What is a filter?
+# Generation Filters
 
-Filters are pure JS snippets evaluated in the generation loop (study the **[system-gen.js](https://github.com/RedReaper420/apoapsis/blob/main/js/generators/system-gen.js)** file). The generator retries (up to 1000 attempts by default) until the predicate succeeds or the limit is reached. Although `eval()` creates an [XSS-vulnerability](https://en.wikipedia.org/wiki/Cross-site_scripting), it also gives much power to an experienced user, allowing to search systems with very specific bodies, and potentially to even alter the generation process.
+A filter searches generated systems until it finds a match, reaches the attempt limit, or you stop it. Open **Generation settings** (⚙️) → **Filter** and choose a **Filter mode**.
 
-A filter consists of one mandatory script, two optional scripts, and a JSON entry (see **[_filters.json](https://github.com/RedReaper420/apoapsis/blob/main/filters/_filters.json)**).
+- **Builder** lets you choose a target and combine conditions in the interface.
+- **Script** runs a preset or a trusted JavaScript snippet. See [Script Filters](Script-Filters).
 
-Three script slots are:
-* **Pre-generation** (_optional_) - runs once before the system generation loop.
-* **Predicate / search script** (**mandatory**) - runs on every body after each system generation (attempt); calling `finish()` function stops the loop.
-* **Post-generation** (_optional_) - runs after the generation loop.
+Turn on **Enable filter** and click **Generate** to start the search.
 
-See the **[filters](https://github.com/RedReaper420/apoapsis/tree/main/filters)** folder for examples.
+## Build a filter
 
-## Adding a new filter
+1. Under **Find at least one**, select **Planet**, **Moon**, **Binary planet component**, **Any planetary body**, or **Star**. Choose a **System type** if you want to restrict the number of stars in the system.
+2. Use **Add condition** to add a field, comparison, and value. All conditions in the main list must pass on the same target body. Use **Add alternatives** to create a group in which any one condition can pass. The group must pass along with the other conditions in the list.
+3. Add conditions on related bodies as needed. The options depend on the target.
 
-To add a new filter into the app, you need to:
-1. Create a text file somewhere in the `filters` folder.
-2. Rename it and change its extention to `.js`. [`my_filter.js`]
-3. If your filter needs pre-gen and/or post-gen script(s), create files in the similar to stated above manner, only this time adding `.pre` or `.post` to the file's name. [`my_filter.js` & `my_filter.pre.js`]
-4. Write JS code snippets into the file(s) as if they'd be a part of the code in `system-gen.js`.
-5. In `_filters.json`, add a new entry to the scripts array of the desired group. An entry has these properties:
-    * `thumb` (_string_): Thumbnail, is expected to have emojis and snippets of HTML (see **[script-selector.js](https://github.com/RedReaper420/apoapsis/blob/main/js/ui/script-selector.js)**).
-    * `name` (_string_): Filter's name/header in the filters list.
-    * `desc` (_string_): A brief description for the filter.
-    * `rarity` (_number_): An estimate of how many systems it takes to generate on average to find the specified object. Calculated and set manually, as an average value from at least 10 successful searches.
-    * `script` (_string_): A path to the search script starting from the `filters` folder, and the script's file name, without the suffix and the extention. [`filters/my_dir/my_filter.js` -> `my_dir/my_filter`]
-    * `pre` (_bool_): Indicating if a pre-generation script is used (`true`/`false`). 
-    * `post` (_bool_): Indicating if a post-generation script is used (`true`/`false`).
-6. Check if the filter appears in the filters list, is loads correctly, and is works correctly.
-7. Test the filter and, preferably, calculate rarity. Be ware that one system generation will take about 0.2s of time, thus, ~20s per 1000 attempts or ~3.3 minutes per 10000 attempts.
+| Option | What it matches |
+| --- | --- |
+| **Filter moons** | Counts the target's direct moons that satisfy all moon conditions. Choose **At least**, **Exactly**, or **At most**. Leave the condition list empty to count all of those moons. |
+| **Filter host star** | Restricts the orbit to one star or a stellar pair. Around a pair, either star can satisfy the conditions, and all the conditions must pass on that same star. |
+| **Filter parent body** | Restricts the planet or planet pair a moon orbits. |
+| **Filter binary companion** | Applies conditions to the other planet in a binary pair. |
 
-To add a new group inside the filters list, add the following object to the JSON:
-  * `thumb` (_string_): Group's thumbnail, similar to a script.
-  * `groupName` (_string_): Group's name/header.
-  * `scripts` (_array (`[]`)_): Array of filter entries.
+A **Moon** target includes moons that orbit a planet pair. The two planets making up that pair are **Binary planet components**. See [Definitions & Glossary](Definitions-%26-Glossary#body-roles-and-orbits).
+
+## Find a rocky planet orbiting two stars
+
+1. Select **Planet** under **Find at least one** and leave **System type** set to **Any**.
+2. Add **Planet type** → **Is** → **Terrestrial**.
+3. Enable **Filter host star** and set **Stellar orbit** to **Around a stellar pair**. Leave the host-star conditions empty.
+4. With the default generation settings and seed `apoapsis-wiki`, enable the filter and click **Generate**. Apoapsis 2.0.0 finds **Pracus** on attempt 3, with result seed `apoapsis-wiki#attempt2`.
+
+This selects a planet orbiting both stars. The **System type** control checks the number of stars in the whole system.
+
+## Find a gas giant with at least two large moons
+
+1. Select **Planet** and add **Planet type** → **Is** → **Gas Giant**.
+2. Enable **Filter moons** and set **Matching moon count** to **At least** `2`.
+3. Add a moon condition **Mass** → **≥** → `1` and select **M☾** (lunar masses).
+4. With the default generation settings and seed `apoapsis-moons-6`, enable the filter and click **Generate**. Apoapsis 2.0.0 finds **Flaclo** on the first attempt. Each counted moon meets the mass threshold on its own.
+
+## Attempts and result seeds
+
+Builder defaults to **1,000** attempts, with a range of **100–100,000**. **Generation status** shows progress and the outcome. With a fixed seed, the first attempt uses that seed and subsequent attempts append `#attempt1`, `#attempt2`, and so on. An empty seed lets the generator pick a fresh random seed for each attempt.
+
+On a match, Builder opens the new system, selects the matching body, and offers **Copy result seed**. If Builder exhausts the limit, the previously displayed system remains open. Use **Stop filter** to cancel a search and keep the previous system. To repeat a search, use the same base seed, settings, filters, and app version. To generate the matching system directly, use the result seed with the filter disabled.
